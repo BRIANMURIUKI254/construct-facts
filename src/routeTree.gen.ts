@@ -10,33 +10,115 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutIndexRouteImport } from './routes/about.index'
+import { Route as AboutBoardRouteImport } from './routes/about.board'
+import { Route as AboutHistoryRouteImport } from './routes/about.history'
+import { Route as AboutLeadershipRouteImport } from './routes/about.leadership'
+import { Route as AboutPublicationsRouteImport } from './routes/about.publications'
+import { Route as AboutVisionRouteImport } from './routes/about.vision'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutIndexRoute = AboutIndexRouteImport.update({
+  id: '/about/',
+  path: '/about/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutBoardRoute = AboutBoardRouteImport.update({
+  id: '/about/board',
+  path: '/about/board',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutHistoryRoute = AboutHistoryRouteImport.update({
+  id: '/about/history',
+  path: '/about/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutLeadershipRoute = AboutLeadershipRouteImport.update({
+  id: '/about/leadership',
+  path: '/about/leadership',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutPublicationsRoute = AboutPublicationsRouteImport.update({
+  id: '/about/publications',
+  path: '/about/publications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutVisionRoute = AboutVisionRouteImport.update({
+  id: '/about/vision',
+  path: '/about/vision',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about/board': typeof AboutBoardRoute
+  '/about/history': typeof AboutHistoryRoute
+  '/about/leadership': typeof AboutLeadershipRoute
+  '/about/publications': typeof AboutPublicationsRoute
+  '/about/vision': typeof AboutVisionRoute
+  '/about/': typeof AboutIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about/board': typeof AboutBoardRoute
+  '/about/history': typeof AboutHistoryRoute
+  '/about/leadership': typeof AboutLeadershipRoute
+  '/about/publications': typeof AboutPublicationsRoute
+  '/about/vision': typeof AboutVisionRoute
+  '/about': typeof AboutIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about/board': typeof AboutBoardRoute
+  '/about/history': typeof AboutHistoryRoute
+  '/about/leadership': typeof AboutLeadershipRoute
+  '/about/publications': typeof AboutPublicationsRoute
+  '/about/vision': typeof AboutVisionRoute
+  '/about/': typeof AboutIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about/board'
+    | '/about/history'
+    | '/about/leadership'
+    | '/about/publications'
+    | '/about/vision'
+    | '/about/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about/board'
+    | '/about/history'
+    | '/about/leadership'
+    | '/about/publications'
+    | '/about/vision'
+    | '/about'
+  id:
+    | '__root__'
+    | '/'
+    | '/about/board'
+    | '/about/history'
+    | '/about/leadership'
+    | '/about/publications'
+    | '/about/vision'
+    | '/about/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutBoardRoute: typeof AboutBoardRoute
+  AboutHistoryRoute: typeof AboutHistoryRoute
+  AboutLeadershipRoute: typeof AboutLeadershipRoute
+  AboutPublicationsRoute: typeof AboutPublicationsRoute
+  AboutVisionRoute: typeof AboutVisionRoute
+  AboutIndexRoute: typeof AboutIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,22 +130,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about/': {
+      id: '/about/'
+      path: '/about'
+      fullPath: '/about/'
+      preLoaderRoute: typeof AboutIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/board': {
+      id: '/about/board'
+      path: '/about/board'
+      fullPath: '/about/board'
+      preLoaderRoute: typeof AboutBoardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/history': {
+      id: '/about/history'
+      path: '/about/history'
+      fullPath: '/about/history'
+      preLoaderRoute: typeof AboutHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/leadership': {
+      id: '/about/leadership'
+      path: '/about/leadership'
+      fullPath: '/about/leadership'
+      preLoaderRoute: typeof AboutLeadershipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/publications': {
+      id: '/about/publications'
+      path: '/about/publications'
+      fullPath: '/about/publications'
+      preLoaderRoute: typeof AboutPublicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about/vision': {
+      id: '/about/vision'
+      path: '/about/vision'
+      fullPath: '/about/vision'
+      preLoaderRoute: typeof AboutVisionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutBoardRoute: AboutBoardRoute,
+  AboutHistoryRoute: AboutHistoryRoute,
+  AboutLeadershipRoute: AboutLeadershipRoute,
+  AboutPublicationsRoute: AboutPublicationsRoute,
+  AboutVisionRoute: AboutVisionRoute,
+  AboutIndexRoute: AboutIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
