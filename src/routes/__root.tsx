@@ -11,6 +11,9 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { LanguageProvider } from "@/components/site/language";
 
 function NotFoundComponent() {
   return (
@@ -80,8 +83,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "HASEY Engineering & Construction" },
       { name: "description", content: "Civil engineering, infrastructure and construction delivery across East Africa." },
       { name: "author", content: "HASEY Engineering & Construction" },
-      { property: "og:title", content: "HASEY Engineering & Construction" },
-      { property: "og:description", content: "Civil engineering, infrastructure and construction delivery across East Africa." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -102,7 +103,28 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap",
+      },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          name: "HASEY Engineering & Construction",
+          description:
+            "Engineering and contracting group delivering roads, bridges, buildings and urban infrastructure in Kenya.",
+          foundingDate: "2002",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "HASEY House, Mombasa Road",
+            addressLocality: "Nairobi",
+            addressCountry: "KE",
+          },
+          telephone: "+254 700 000 000",
+          email: "info@hasey.co.ke",
+        }),
       },
     ],
   }),
@@ -131,8 +153,16 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <LanguageProvider>
+        <div className="flex min-h-screen flex-col bg-background text-foreground">
+          <SiteHeader />
+          <main className="flex-1">
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </main>
+          <SiteFooter />
+        </div>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }
