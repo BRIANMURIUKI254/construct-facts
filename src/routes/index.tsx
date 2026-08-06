@@ -15,10 +15,10 @@ export const Route = createFileRoute("/")({
         content:
           "HASEY Engineering & Construction delivers roads, bridges, buildings and urban infrastructure across Kenya and East Africa.",
       },
-      { property: "og:title", content: "HASEY Engineering & Construction" },
+      { property: "og:title", content: "HASEY | Engineering & Contracting in Kenya" },
       {
         property: "og:description",
-        content: "One of the leading engineering and contracting firms in Kenya. 186+ projects delivered.",
+        content: "HASEY Engineering & Construction delivers roads, bridges, buildings and urban infrastructure across Kenya and East Africa.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -80,11 +80,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "HASEY Engineering & Construction" },
-      { name: "description", content: "Civil engineering, infrastructure and construction delivery across East Africa." },
+      { title: "HASEY | Engineering & Contracting in Kenya" },
+      { name: "description", content: "HASEY Engineering & Construction delivers roads, bridges, buildings and urban infrastructure across Kenya and East Africa." },
       { name: "author", content: "HASEY Engineering & Construction" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "HASEY | Engineering & Contracting in Kenya" },
+      { name: "twitter:title", content: "HASEY | Engineering & Contracting in Kenya" },
+      { property: "og:description", content: "HASEY Engineering & Construction delivers roads, bridges, buildings and urban infrastructure across Kenya and East Africa." },
+      { name: "twitter:description", content: "HASEY Engineering & Construction delivers roads, bridges, buildings and urban infrastructure across Kenya and East Africa." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/08fc53e0-cc2d-44c9-94a7-36f1d38e4913/id-preview-6b34090b--fcb11295-4da0-4910-bb36-4a4c44fb8b6a.lovable.app-1786016207858.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/08fc53e0-cc2d-44c9-94a7-36f1d38e4913/id-preview-6b34090b--fcb11295-4da0-4910-bb36-4a4c44fb8b6a.lovable.app-1786016207858.png" },
     ],
     links: [
       {
