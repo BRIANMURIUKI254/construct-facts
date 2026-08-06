@@ -2,7 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { HeroSlider } from "@/components/site/HeroSlider";
 import { CountUp, Eyebrow, MediaTag, SectionHead } from "@/components/site/ui";
-import { clients, company, cultureTeam, news, projects, stats, verticals } from "@/lib/site-data";
+import { clients, company, news, projects, stats, verticals } from "@/lib/site-data";
+import cultureTeam from "@/assets/culture-team.jpg";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
